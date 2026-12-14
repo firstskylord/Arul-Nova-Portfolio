@@ -290,6 +290,9 @@ hr {
 }
 
 .languagecount:hover {
+  width: 9.5rem;
+  height: 9.5rem;
+  max-width: 100%;
   padding: 0.75rem;
   background-color: #204639a6;
 }
@@ -1057,6 +1060,12 @@ hr {
   .workstatus {
     width: 7.25rem;
     height: 7.25rem;
+  }
+
+  .languagecount:hover {
+    width: 9rem;
+    height: 9rem;
+    max-width: 100%;
   }
 
   .langlist,
