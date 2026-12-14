@@ -26,9 +26,16 @@
 
 /* Element Selectors */
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
   scrollbar-width: none; /* Options: auto, thin, none */
+  overflow-x: clip;
 }
 
 body {
@@ -36,6 +43,7 @@ body {
   color: #fafaff;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 
   background-image:
     linear-gradient(to right, #b0e4cc0e 1px, transparent 1px),
@@ -82,6 +90,7 @@ hr {
   border-radius: 3rem;
   position: relative;
   top: 1rem;
+  z-index: 100;
   background-color: #b0e4cc94;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -95,6 +104,7 @@ hr {
   padding-right: 3rem;
 
   width: fit-content;
+  max-width: calc(100% - 2rem);
   margin-left: 1rem;
 }
 
@@ -128,6 +138,8 @@ hr {
 
 .Nav {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 2rem;
 }
@@ -150,7 +162,7 @@ hr {
 
 .BlogSpace {
   display: grid;
-  grid-auto-columns: 200px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   grid-auto-rows: 200px;
   gap: 1em;
   grid-template-areas:
@@ -159,12 +171,13 @@ hr {
     "box-4 box-5 box-5 box-5 box-5";
 
   padding-top: 2rem;
-  padding-left: 9rem;
-  padding-right: 9rem;
+  padding-left: clamp(1.5rem, 8vw, 9rem);
+  padding-right: clamp(1.5rem, 8vw, 9rem);
   padding-bottom: 5rem;
 }
 
 .BlogPost {
+  min-width: 0;
   padding: 2em;
   background-color: #1631285b;
   border-radius: 15px;
@@ -245,11 +258,13 @@ hr {
 
 .BotLeftFoot {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
 .BotRightFoot {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
@@ -259,10 +274,22 @@ hr {
   font-size: 13px;
 }
 
+@media (max-width: 1024px) {
+  .BlogHead {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
+  .Footer {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
 @media (max-width: 768px) {
   .NavBar {
     margin: 1rem auto;
-    max-width: 92%;
+    max-width: calc(100% - 1.5rem);
     padding: 0.75rem 1.25rem;
   }
 
@@ -278,6 +305,47 @@ hr {
   .BlogSpace {
     display: flex;
     flex-direction: column;
-    padding: 1rem;
+    padding: 1.5rem 1.25rem 3rem;
+  }
+
+  .BlogPost {
+    min-height: 160px;
+    width: 100%;
+  }
+
+  .Footer {
+    padding: 1rem 1.5rem 2.5rem;
+  }
+
+  .TopFooter,
+  .BottomFooter {
+    justify-content: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .TopLeftFoot,
+  .BotLeftFoot,
+  .BotRightFoot {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .NavBar {
+    padding: 0.65rem 1rem;
+  }
+
+  .Nav {
+    gap: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .BlogSpace {
+    padding: 1rem 1rem 2.5rem;
+  }
+
+  .TopLeftFoot {
+    gap: 0.75rem;
   }
 }

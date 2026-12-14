@@ -26,9 +26,16 @@
 
 /* Element Selectors */
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
   scrollbar-width: none; /* Options: auto, thin, none */
+  overflow-x: clip;
 }
 
 body {
@@ -36,6 +43,7 @@ body {
   color: #fafaff;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 
   background-image:
     linear-gradient(to right, #b0e4cc0e 1px, transparent 1px),
@@ -168,11 +176,13 @@ hr {
 
 .BotLeftFoot {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
 .BotRightFoot {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
@@ -180,4 +190,48 @@ hr {
 .BotRightFoot a {
   font-family: "Red Hat Display", sans-serif;
   font-size: 13px;
+}
+
+@media (max-width: 1024px) {
+  .Footer {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .ErrorBox {
+    padding: 3rem 1.5rem;
+    margin-top: 3rem;
+    margin-bottom: 5rem;
+  }
+
+  .Footer {
+    padding: 1rem 1.5rem 2.5rem;
+  }
+
+  .TopFooter,
+  .BottomFooter {
+    justify-content: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .TopLeftFoot,
+  .BotLeftFoot,
+  .BotRightFoot {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .ErrorBox {
+    padding: 2rem 1rem;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .ErrorBox h1 {
+    font-size: 1.75rem;
+  }
 }
